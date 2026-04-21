@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="trust" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#238636"/>
+      <stop offset="100%" stop-color="#2ea043"/>
+    </linearGradient>
+    <linearGradient id="untrust" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#da3633"/>
+      <stop offset="100%" stop-color="#f85149"/>
+    </linearGradient>
+    <linearGradient id="privacy" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1f6feb"/>
+      <stop offset="100%" stop-color="#388bfd"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b949e"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f85149"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="600" y="40" text-anchor="middle" fill="#f0f6fc" font-size="22" font-weight="700" letter-spacing="1">PRIVACY-PRESERVING FEDERATED LEARNING</text>
+  <text x="600" y="62" text-anchor="middle" fill="#8b949e" font-size="13" letter-spacing="2">CLOUD-BASED HEALTHCARE — THREAT SURFACE &amp; DEFENCES</text>
+
+  <!-- TRUSTED ZONE (left) -->
+  <rect x="40" y="100" width="300" height="520" rx="12" fill="none" stroke="#2ea043" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+  <rect x="55" y="88" width="140" height="24" rx="12" fill="url(#trust)"/>
+  <text x="125" y="104" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">TRUSTED ZONE</text>
+
+  <!-- Clients -->
+  <g font-size="11">
+    <!-- Hospital A -->
+    <rect x="70" y="140" width="240" height="70" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <circle cx="95" cy="175" r="12" fill="#2ea043" opacity="0.2"/>
+    <text x="95" y="180" text-anchor="middle" fill="#2ea043" font-size="14">🏥</text>
+    <text x="120" y="168" fill="#f0f6fc" font-weight="700" font-size="12">Hospital A</text>
+    <text x="120" y="184" fill="#8b949e">Local data D₁ · MRI scans</text>
+    <text x="120" y="198" fill="#58a6ff" font-size="10">trains w₁ locally → Δw₁</text>
+
+    <!-- Hospital B -->
+    <rect x="70" y="225" width="240" height="70" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <circle cx="95" cy="260" r="12" fill="#2ea043" opacity="0.2"/>
+    <text x="95" y="265" text-anchor="middle" fill="#2ea043" font-size="14">🏥</text>
+    <text x="120" y="253" fill="#f0f6fc" font-weight="700" font-size="12">Hospital B</text>
+    <text x="120" y="269" fill="#8b949e">Local data D₂ · EHR records</text>
+    <text x="120" y="283" fill="#58a6ff" font-size="10">trains w₂ locally → Δw₂</text>
+
+    <!-- Clinic C -->
+    <rect x="70" y="310" width="240" height="70" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <circle cx="95" cy="345" r="12" fill="#2ea043" opacity="0.2"/>
+    <text x="95" y="350" text-anchor="middle" fill="#2ea043" font-size="14">🏥</text>
+    <text x="120" y="338" fill="#f0f6fc" font-weight="700" font-size="12">Clinic C</text>
+    <text x="120" y="354" fill="#8b949e">Local data D₃ · genomics</text>
+    <text x="120" y="368" fill="#58a6ff" font-size="10">trains w₃ locally → Δw₃</text>
+
+    <!-- Research Lab -->
+    <rect x="70" y="395" width="240" height="70" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <circle cx="95" cy="430" r="12" fill="#2ea043" opacity="0.2"/>
+    <text x="95" y="435" text-anchor="middle" fill="#2ea043" font-size="14">🔬</text>
+    <text x="120" y="423" fill="#f0f6fc" font-weight="700" font-size="12">Research Lab</text>
+    <text x="120" y="439" fill="#8b949e">Local data Dₙ · neuroimaging</text>
+    <text x="120" y="453" fill="#58a6ff" font-size="10">trains wₙ locally → Δwₙ</text>
+  </g>
+
+  <!-- Privacy layer banner -->
+  <rect x="70" y="495" width="240" height="105" rx="8" fill="#161b22" stroke="#1f6feb" stroke-width="1.5"/>
+  <rect x="70" y="495" width="240" height="22" rx="8" fill="url(#privacy)"/>
+  <text x="190" y="510" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">🛡 PRIVACY LAYER (per-client)</text>
+  <text x="85" y="535" fill="#8b949e" font-size="10">• DP noise   N(0, σ²·Δf²)  → ε-DP</text>
+  <text x="85" y="553" fill="#8b949e" font-size="10">• HE encrypt  Enc_pk(Δwᵢ)  → CKKS</text>
+  <text x="85" y="571" fill="#8b949e" font-size="10">• SMPC mask   shares_t(Δwᵢ)</text>
+  <text x="85" y="589" fill="#8b949e" font-size="10">• Gradient clip ‖Δwᵢ‖ ≤ C</text>
+
+  <!-- CENTER: transmission channel -->
+  <g stroke="#388bfd" stroke-width="2" fill="none" opacity="0.8">
+    <line x1="310" y1="175" x2="480" y2="300" marker-end="url(#arrow)"/>
+    <line x1="310" y1="260" x2="480" y2="310" marker-end="url(#arrow)"/>
+    <line x1="310" y1="345" x2="480" y2="320" marker-end="url(#arrow)"/>
+    <line x1="310" y1="430" x2="480" y2="330" marker-end="url(#arrow)"/>
+  </g>
+  <text x="395" y="240" fill="#58a6ff" font-size="10" font-weight="700">encrypted Δwᵢ</text>
+  <text x="395" y="254" fill="#8b949e" font-size="9">over TB-1 boundary</text>
+
+  <!-- UNTRUSTED ZONE (center) -->
+  <rect x="470" y="100" width="260" height="520" rx="12" fill="none" stroke="#f85149" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+  <rect x="485" y="88" width="170" height="24" rx="12" fill="url(#untrust)"/>
+  <text x="570" y="104" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">UNTRUSTED CLOUD ZONE</text>
+
+  <!-- Cloud aggregator -->
+  <rect x="495" y="275" width="210" height="90" rx="10" fill="#0d1117" stroke="#f85149" stroke-width="1.5"/>
+  <text x="600" y="300" text-anchor="middle" fill="#f0f6fc" font-size="13" font-weight="700">☁ CLOUD AGGREGATOR</text>
+  <text x="600" y="318" text-anchor="middle" fill="#8b949e" font-size="10">FedAvg / SecAgg</text>
+  <text x="600" y="336" text-anchor="middle" fill="#f85149" font-size="10" font-weight="600">honest-but-curious</text>
+  <text x="600" y="353" text-anchor="middle" fill="#8b949e" font-size="10">w_global = Σ (nᵢ/n) · wᵢ</text>
+
+  <!-- FL coordinator -->
+  <rect x="495" y="160" width="210" height="65" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="600" y="185" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="700">FL COORDINATOR</text>
+  <text x="600" y="203" text-anchor="middle" fill="#8b949e" font-size="10">round orchestration · t = 1..T</text>
+
+  <!-- Global model store -->
+  <rect x="495" y="400" width="210" height="65" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="600" y="425" text-anchor="middle" fill="#f0f6fc" font-size="12" font-weight="700">GLOBAL MODEL STORE</text>
+  <text x="600" y="443" text-anchor="middle" fill="#8b949e" font-size="10">w^(t) versioned · audit log</text>
+
+  <!-- Connections -->
+  <line x1="600" y1="225" x2="600" y2="275" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="600" y1="365" x2="600" y2="400" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ATTACK VECTORS (bottom of untrusted) -->
+  <rect x="495" y="490" width="210" height="110" rx="8" fill="#0d1117" stroke="#f85149" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="600" y="510" text-anchor="middle" fill="#f85149" font-size="11" font-weight="700">⚠ ATTACK VECTORS</text>
+  <text x="510" y="530" fill="#8b949e" font-size="10">• Gradient Inversion (GIA)</text>
+  <text x="510" y="547" fill="#8b949e" font-size="10">• Membership Inference (MIA)</text>
+  <text x="510" y="564" fill="#8b949e" font-size="10">• Model Poisoning</text>
+  <text x="510" y="581" fill="#8b949e" font-size="10">• Property Inference</text>
+  <text x="510" y="598" fill="#8b949e" font-size="10">• Sybil / Byzantine</text>
+
+  <!-- Right side: CONSUMER ZONE -->
+  <rect x="860" y="100" width="300" height="520" rx="12" fill="none" stroke="#388bfd" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+  <rect x="875" y="88" width="160" height="24" rx="12" fill="url(#privacy)"/>
+  <text x="955" y="104" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">CONSUMER ZONE</text>
+
+  <!-- Clinical app -->
+  <rect x="890" y="160" width="240" height="75" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text x="905" y="190" fill="#388bfd" font-size="16">💊</text>
+  <text x="935" y="185" fill="#f0f6fc" font-weight="700" font-size="12">Clinical Application</text>
+  <text x="935" y="202" fill="#8b949e" font-size="10">queries M_global(x) for diagnosis</text>
+  <text x="935" y="218" fill="#8b949e" font-size="10">MRI · EHR · pathology</text>
+
+  <!-- External adversary -->
+  <rect x="890" y="250" width="240" height="75" rx="8" fill="#0d1117" stroke="#f85149" stroke-width="1"/>
+  <text x="905" y="280" fill="#f85149" font-size="16">🎯</text>
+  <text x="935" y="275" fill="#f85149" font-weight="700" font-size="12">External Adversary</text>
+  <text x="935" y="292" fill="#8b949e" font-size="10">black-box model access only</text>
+  <text x="935" y="308" fill="#8b949e" font-size="10">→ membership inference</text>
+
+  <!-- Research gaps -->
+  <rect x="890" y="345" width="240" height="255" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1"/>
+  <rect x="890" y="345" width="240" height="22" rx="8" fill="#d29922"/>
+  <text x="1010" y="360" text-anchor="middle" fill="#0d1117" font-size="11" font-weight="700">🔍 RESEARCH GAPS (7)</text>
+  <g font-size="10">
+    <text x="905" y="382" fill="#f0f6fc" font-weight="600">1. Vertical FL (VFL)</text>
+    <text x="905" y="396" fill="#8b949e">   multi-modal underrepresented</text>
+    <text x="905" y="414" fill="#f0f6fc" font-weight="600">2. Standardised benchmarks</text>
+    <text x="905" y="428" fill="#8b949e">   no MIMIC-III equivalent</text>
+    <text x="905" y="446" fill="#f0f6fc" font-weight="600">3. Active integrity attacks</text>
+    <text x="905" y="460" fill="#8b949e">   poisoning under-studied</text>
+    <text x="905" y="478" fill="#f0f6fc" font-weight="600">4. Regulatory alignment</text>
+    <text x="905" y="492" fill="#8b949e">   GDPR/HIPAA not by design</text>
+    <text x="905" y="510" fill="#f0f6fc" font-weight="600">5. Real-world deployment</text>
+    <text x="905" y="524" fill="#8b949e">   mostly simulated</text>
+    <text x="905" y="542" fill="#f0f6fc" font-weight="600">6. Non-IID data handling</text>
+    <text x="905" y="556" fill="#8b949e">   understudied</text>
+    <text x="905" y="574" fill="#f0f6fc" font-weight="600">7. Post-quantum crypto</text>
+    <text x="905" y="588" fill="#8b949e">   absent from literature</text>
+  </g>
+
+  <!-- Broadcast line from aggregator to consumer -->
+  <line x1="705" y1="320" x2="890" y2="280" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="770" y="295" fill="#8b949e" font-size="10">M_global broadcast</text>
+
+  <!-- TB labels -->
+  <text x="390" y="625" fill="#58a6ff" font-size="10" font-weight="700">TB-1</text>
+  <text x="420" y="625" fill="#8b949e" font-size="10">client → cloud</text>
+  <text x="770" y="625" fill="#58a6ff" font-size="10" font-weight="700">TB-2</text>
+  <text x="800" y="625" fill="#8b949e" font-size="10">cloud → consumer</text>
+
+  <!-- Footer legend -->
+  <text x="40" y="680" fill="#8b949e" font-size="10">SLR scope: 30 peer-reviewed studies (2020–2025) · PRISMA 2020 · IEEE Xplore · PubMed · Scopus · ACM DL</text>
+  <text x="40" y="700" fill="#8b949e" font-size="10">Jegan Kamalnath &amp; Alen Antony · Group 6 · MSc Cybersecurity, Threat Intelligence &amp; Forensics · University of Salford</text>
+</svg>

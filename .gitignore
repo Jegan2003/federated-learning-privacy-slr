@@ -1,0 +1,23 @@
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Temporary and backup files
+*.tmp
+*.log
+*.bak
+
+# Word / LaTeX build artifacts
+~$*.docx
+*.aux
+*.out
+*.toc
+
+# Credentials / local configs
+*.env
+*.key
+config.local.*

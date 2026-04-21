@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <radialGradient id="center" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f85149"/>
+      <stop offset="100%" stop-color="#6e0000"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#bg3)"/>
+
+  <!-- Title -->
+  <text x="600" y="40" text-anchor="middle" fill="#f0f6fc" font-size="22" font-weight="700" letter-spacing="1">THREAT TAXONOMY · FEDERATED LEARNING</text>
+  <text x="600" y="62" text-anchor="middle" fill="#8b949e" font-size="13" letter-spacing="2">SIX ATTACK CLASSES · FIVE ADVERSARY MODELS · ONE SHARED TARGET</text>
+
+  <!-- Center target -->
+  <circle cx="600" cy="330" r="75" fill="url(#center)" opacity="0.8"/>
+  <circle cx="600" cy="330" r="75" fill="none" stroke="#f85149" stroke-width="2"/>
+  <text x="600" y="320" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">FL SYSTEM</text>
+  <text x="600" y="340" text-anchor="middle" fill="#fff" font-size="11">healthcare data</text>
+  <text x="600" y="355" text-anchor="middle" fill="#fff" font-size="11">privacy boundary</text>
+
+  <!-- Six attack nodes arranged around the center -->
+
+  <!-- 1. MIA - Top Left -->
+  <g>
+    <line x1="295" y1="165" x2="540" y2="300" stroke="#f85149" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+    <rect x="100" y="115" width="240" height="100" rx="10" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+    <text x="120" y="138" fill="#f85149" font-size="14">🔍</text>
+    <text x="145" y="138" fill="#f0f6fc" font-weight="700" font-size="12">Membership Inference</text>
+    <text x="115" y="158" fill="#8b949e" font-size="10">Attacker:  curious server/client</text>
+    <text x="115" y="173" fill="#8b949e" font-size="10">Impact:    patient privacy leak</text>
+    <text x="115" y="188" fill="#8b949e" font-size="10">Method:    M(x) confidence analysis</text>
+    <text x="115" y="205" fill="#2ea043" font-size="10">Defence:   DP noise</text>
+  </g>
+
+  <!-- 2. GIA - Top Center -->
+  <g>
+    <line x1="600" y1="215" x2="600" y2="255" stroke="#f85149" stroke-width="2" stroke-dasharray="4 3" opacity="0.7"/>
+    <rect x="480" y="115" width="240" height="100" rx="10" fill="#161b22" stroke="#f85149" stroke-width="2"/>
+    <rect x="480" y="115" width="240" height="20" rx="10" fill="#f85149"/>
+    <text x="600" y="130" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">★ MOST SEVERE THREAT</text>
+    <text x="495" y="152" fill="#f85149" font-size="14">🔓</text>
+    <text x="520" y="152" fill="#f0f6fc" font-weight="700" font-size="12">Gradient Inversion</text>
+    <text x="495" y="172" fill="#8b949e" font-size="10">Attacker:  malicious aggregator</text>
+    <text x="495" y="187" fill="#8b949e" font-size="10">Impact:    full data reconstruction</text>
+    <text x="495" y="202" fill="#2ea043" font-size="10">Defence:   SMPC + DP + clipping</text>
+  </g>
+
+  <!-- 3. Property Inference - Top Right -->
+  <g>
+    <line x1="905" y1="165" x2="660" y2="300" stroke="#f85149" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+    <rect x="860" y="115" width="240" height="100" rx="10" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+    <text x="880" y="138" fill="#f85149" font-size="14">📊</text>
+    <text x="905" y="138" fill="#f0f6fc" font-weight="700" font-size="12">Property Inference</text>
+    <text x="875" y="158" fill="#8b949e" font-size="10">Attacker:  curious participant</text>
+    <text x="875" y="173" fill="#8b949e" font-size="10">Impact:    aggregate stat leakage</text>
+    <text x="875" y="188" fill="#8b949e" font-size="10">Method:    gradient analysis</text>
+    <text x="875" y="205" fill="#2ea043" font-size="10">Defence:   DP, SMPC</text>
+  </g>
+
+  <!-- 4. Model Poisoning - Bottom Left -->
+  <g>
+    <line x1="295" y1="495" x2="540" y2="360" stroke="#f85149" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+    <rect x="100" y="445" width="240" height="100" rx="10" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+    <text x="120" y="468" fill="#f85149" font-size="14">💉</text>
+    <text x="145" y="468" fill="#f0f6fc" font-weight="700" font-size="12">Model Poisoning</text>
+    <text x="115" y="488" fill="#8b949e" font-size="10">Attacker:  malicious client</text>
+    <text x="115" y="503" fill="#8b949e" font-size="10">Impact:    corrupted global model</text>
+    <text x="115" y="518" fill="#8b949e" font-size="10">Method:    crafted gradients</text>
+    <text x="115" y="535" fill="#2ea043" font-size="10">Defence:   Krum, FLTrust</text>
+  </g>
+
+  <!-- 5. Sybil - Bottom Center -->
+  <g>
+    <line x1="600" y1="445" x2="600" y2="405" stroke="#f85149" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+    <rect x="480" y="445" width="240" height="100" rx="10" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+    <text x="495" y="468" fill="#f85149" font-size="14">👥</text>
+    <text x="520" y="468" fill="#f0f6fc" font-weight="700" font-size="12">Sybil Attack</text>
+    <text x="495" y="488" fill="#8b949e" font-size="10">Attacker:  malicious client(s)</text>
+    <text x="495" y="503" fill="#8b949e" font-size="10">Impact:    skewed aggregation</text>
+    <text x="495" y="518" fill="#8b949e" font-size="10">Method:    fake identities</text>
+    <text x="495" y="535" fill="#2ea043" font-size="10">Defence:   blockchain identity</text>
+  </g>
+
+  <!-- 6. Data Poisoning - Bottom Right -->
+  <g>
+    <line x1="905" y1="495" x2="660" y2="360" stroke="#f85149" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+    <rect x="860" y="445" width="240" height="100" rx="10" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+    <text x="880" y="468" fill="#f85149" font-size="14">🧪</text>
+    <text x="905" y="468" fill="#f0f6fc" font-weight="700" font-size="12">Data Poisoning</text>
+    <text x="875" y="488" fill="#8b949e" font-size="10">Attacker:  malicious client</text>
+    <text x="875" y="503" fill="#8b949e" font-size="10">Impact:    backdoored model</text>
+    <text x="875" y="518" fill="#8b949e" font-size="10">Method:    tainted training data</text>
+    <text x="875" y="535" fill="#2ea043" font-size="10">Defence:   anomaly detection</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="585" text-anchor="middle" fill="#8b949e" font-size="10">
+    Critical gap identified: active integrity attacks (poisoning) are under-researched vs. passive inference attacks.
+  </text>
+</svg>
